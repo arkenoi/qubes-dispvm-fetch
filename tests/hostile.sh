@@ -44,4 +44,8 @@ check git-config 0
 check html 1
 check html-in-repo 0
 check many-dirs 1 --max-files 10
+x_sha=$(printf x | sha256sum | cut -c1-64)
+check download 0 --sha256 "$x_sha"
+check download-extra 1 --sha256 "$x_sha"
+check download-renamed 1 --file
 echo "passed=$pass failed=$fail"

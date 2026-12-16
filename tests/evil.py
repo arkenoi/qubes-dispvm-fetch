@@ -10,7 +10,8 @@ def special(name, typ, **kw):
     ti = tarfile.TarInfo(name); ti.type = typ
     for k, v in kw.items(): setattr(ti, k, v)
     t.addfile(ti)
-f("ok/readme.txt", b"hello")
+if case.startswith("download"): special(".", tarfile.DIRTYPE)   # the root entry tar -C out -cf - . sends
+else: f("ok/readme.txt", b"hello")
 if case == "traversal": f("../escaped.txt")
 elif case == "abs": f("/tmp/abs-escape.txt")
 elif case == "dotdot-mid": f("ok/../../escaped2.txt")
@@ -54,4 +55,7 @@ elif case == "pax-huge":
     sys.exit(0)
 elif case == "stderr-flood":
     sys.stderr.write("E" * 100_000_000); sys.stderr.flush()
+elif case == "download": f("./x.tar")
+elif case == "download-extra": f("./x.tar"); f("./planted.txt")
+elif case == "download-renamed": f("./other.bin")
 t.close()
