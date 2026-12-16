@@ -54,6 +54,8 @@ Run it as your normal dom0 user (it refuses to run as root).
    - enforces limits on total size (`--max-bytes`, default 2 GiB), entry count
      (`--max-files`, default 100 000: files, directories and links all count), raw stream size, data after the end of the
      archive (more than 1 MiB), and time (`--timeout`, default 30 min);
+   - in `--file` mode, rejects the whole transfer if an entry has a name other
+     than the requested file;
    - rejects a single downloaded file that is an HTML page;
    - caps its own memory (768 MiB address space) so oversized pax/longname
      headers can't exhaust dom0 RAM.
