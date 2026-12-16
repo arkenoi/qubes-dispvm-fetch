@@ -104,20 +104,22 @@ Run it as your normal dom0 user (it refuses to run as root).
 
 ## Tests
 
-`tests/run-tests.sh` runs 25 hostile-disposable cases without Qubes: a stand-in
+`tests/run-tests.sh` runs 28 hostile-disposable cases without Qubes: a stand-in
 `qvm-run` plays a malicious disposable that streams crafted archives (path
 traversal, absolute paths, pax path override, symlink-then-write, hardlink,
 device, FIFO, escape-sequence and bidi names, duplicates, file/dir clash,
 setuid, oversize, too many files, trailing garbage, failure exit, hang, stderr
 escape sequences, stderr flood, a 1.5 GB pax header, a planted `.git/config`
 with an `fsmonitor` command, 50 directories over an entry limit of 10, an HTML page instead of a file,
-an HTML file inside a repository, which is accepted). For each case it checks
+an HTML file inside a repository, which is accepted). Three cases check `--file`
+downloads: the requested file alone, an extra file and a file under another
+name. For each case it checks
 that nothing was written outside the destination, no staging directory is left,
 no symlink, special file, `.git`, exec or setuid bit exists, and no raw escape
 sequence reached the terminal.
 
 ```
-tests/run-tests.sh      # passed=25 failed=0
+tests/run-tests.sh      # passed=28 failed=0
 ```
 
 **Not yet verified on a real dom0.** The disposable side was tested with
